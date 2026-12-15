@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
-  Info,
   PlugZap,
   QrCode,
   RotateCcw,
@@ -138,16 +137,6 @@ export const BookingDemoSection: React.FC<BookingDemoSectionProps> = ({
         </div>
 
         {/* Honest Frontend Scope Banner */}
-        <div className="p-4 rounded-xl border hubs-glass flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-          <Info className="w-4 h-4 shrink-0 mt-0.5 text-slate-500" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold text-slate-950 dark:text-white">
-              Phạm vi minh họa Frontend:
-            </strong>{' '}
-            Dữ liệu đặt chỗ được lưu cục bộ bằng <code className="font-mono-tabular">LocalStorage</code> trên trình duyệt của bạn và giữ nguyên sau khi tải lại trang. Bản Demo không đồng bộ tập trung hay khóa chỗ đồng thời giữa nhiều thiết bị khác nhau.
-          </p>
-        </div>
-
         {/* STEP 1 — SELECT A ROOM */}
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4">

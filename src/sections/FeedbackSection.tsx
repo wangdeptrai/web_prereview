@@ -3,18 +3,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Star } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { SAMPLE_FEEDBACK_REVIEWS } from '../data/feedback';
 import type { FeedbackReview } from '../types/hubs';
 import { triggerHaptic } from '../utils/haptics';
 import { readStorage, writeStorage } from '../utils/storage';
 
 const FEEDBACK_STORAGE_KEY = 'hubs_feedback_v1';
-
-// Illustrative examples only: always labelled, never counted in the average
-const SAMPLE_REVIEWS = [
-  { name: 'Sinh viên A', rating: 5, comment: 'Xem được bàn trống trước khi đi nên đỡ phải chạy qua từng phòng.' },
-  { name: 'Sinh viên B', rating: 4, comment: 'Quét QR check-in nhanh. Mong có thêm nhắc giờ trước khi hết lượt.' },
-  { name: 'Sinh viên C', rating: 5, comment: 'Sơ đồ chỗ ngồi dễ hiểu, lọc được bàn có ổ cắm rất tiện.' },
-];
 
 const feedbackSchema = z.object({
   name: z.string().trim().min(2, 'Vui lòng nhập tên của bạn (tối thiểu 2 ký tự).').max(60),
@@ -39,7 +33,7 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
     return Array.isArray(saved) ? saved : [];
   });
 
-  const allReviews = useMemo(() => userReviews, [userReviews]);
+  const allReviews = useMemo(() => [...userReviews, ...SAMPLE_FEEDBACK_REVIEWS], [userReviews]);
 
   const averageRating = useMemo(() => {
     if (allReviews.length === 0) return 0;
@@ -130,19 +124,12 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Reviews List or Empty State */}
           <div className="lg:col-span-7 space-y-4">
-            {SAMPLE_REVIEWS.map((sample) => (
-              <article key={sample.name} className="p-5 rounded-2xl border border-dashed hubs-glass space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-950 dark:text-white">
-                    {sample.name} <span className="font-medium text-slate-500">· Minh họa</span>
-                  </h3>
-                  <span className="text-amber-500" aria-label={`${sample.rating} trên 5 sao`}>
-                    {'★'.repeat(sample.rating)}
-                  </span>
-                </div>
-                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{sample.comment}</p>
-              </article>
-            ))}
+            {allReviews.length === 0 && (
+              <div className="p-8 rounded-2xl border border-dashed hubs-glass text-center space-y-2">
+                <h3 className="text-base font-bold text-slate-950 dark:text-white">Chưa có đánh giá nào</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">Hãy là người đầu tiên chia sẻ cảm nhận của bạn ở biểu mẫu bên cạnh.</p>
+              </div>
+            )}
             {allReviews.map((review) => (
                 <article
                   key={review.id}
@@ -154,7 +141,7 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
                         {review.name}
                       </h3>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {review.faculty} · Đánh giá vừa gửi (LocalStorage)
+                        {review.faculty}
                       </p>
                     </div>
 
