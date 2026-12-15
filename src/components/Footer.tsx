@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            © 2026 {PROJECT_INFO.codeName} · {PROJECT_INFO.teamName} · {PROJECT_INFO.courseClass} · ULIS – ĐHQGHN.
+            © 2026 {PROJECT_INFO.codeName} · {PROJECT_INFO.teamName} · {PROJECT_INFO.courseClass} · ULIS – ĐHQGHN. Đánh giá trên trang là nội dung mẫu của bài tập.
           </p>
           <p>Phiên bản trình diễn giao diện & đặt chỗ Demo trên trình duyệt.</p>
         </div>
