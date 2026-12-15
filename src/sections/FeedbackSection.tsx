@@ -114,7 +114,7 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 {allReviews.length > 0
-                  ? `Dựa trên ${allReviews.length} lượt đánh giá thực tế`
+                  ? `Dựa trên ${allReviews.length} lượt đánh giá`
                   : 'Chưa có lượt đánh giá nào'}
               </p>
             </div>
@@ -165,6 +165,9 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
                   </p>
                 </article>
               ))}
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 px-1">
+              Các đánh giá có sẵn là nội dung mẫu phục vụ bài tập môn học.
+            </p>
           </div>
 
           {/* Submit Feedback Form */}
