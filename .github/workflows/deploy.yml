@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -37,15 +37,31 @@ jobs:
           npm run lint
           npm run build
 
+      # This repository serves GitHub Pages from the gh-pages branch
+      - name: Publish to gh-pages branch
+        if: github.repository == 'wangdeptrai/web_prereview'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Deploy ${{ github.sha }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
+
       - name: Setup Pages
+        if: github.repository != 'wangdeptrai/web_prereview'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: github.repository != 'wangdeptrai/web_prereview'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.repository != 'wangdeptrai/web_prereview'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
