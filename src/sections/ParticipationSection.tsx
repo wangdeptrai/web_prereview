@@ -136,11 +136,8 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
           {/* Left Explanation */}
           <div className="lg:col-span-5 space-y-6">
             <div className="hubs-glass rounded-2xl border p-6 space-y-3">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                06. Đăng ký tham gia hoạt động dự án
-              </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                Đồng hành cùng HUBS trong giai đoạn thử nghiệm tại ULIS
+                Tham gia cùng HUBS
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Biểu mẫu này dành riêng cho việc đăng ký trải nghiệm Pilot, trở thành cộng tác viên hỗ trợ tại phòng hoặc gửi góp ý dài hạn — tách biệt hoàn toàn với biểu mẫu đặt ghế ngồi.

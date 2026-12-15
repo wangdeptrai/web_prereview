@@ -117,11 +117,8 @@ export const BookingDemoSection: React.FC<BookingDemoSectionProps> = ({
         {/* Section Header + Honest Demo Disclosure */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              05. Trải nghiệm đặt chỗ tương tác (4 bước)
-            </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Đặt chỗ Demo tại Homies đa năng, Phòng C3 & Phòng B2
+              Đặt chỗ thử
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Chọn khu vực tự học, nhấn vào một vị trí màu xanh còn trống để điền thông tin và nhận vé QR check-in ngay lập tức.

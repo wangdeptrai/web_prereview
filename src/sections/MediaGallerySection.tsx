@@ -104,11 +104,8 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
             transition={{ duration: 0.36 }}
             className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl"
           >
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              04. Hình ảnh & Video minh họa sản phẩm
-            </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Không gian tự học, bảng mica QR & giao diện HUBS
+              Hình ảnh & Video
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {MEDIA_CONFIG.galleryNote}

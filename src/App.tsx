@@ -16,7 +16,6 @@ import { FeedbackSection } from './sections/FeedbackSection';
 import { HeroSection } from './sections/HeroSection';
 import { MediaGallerySection } from './sections/MediaGallerySection';
 import { ParticipationSection } from './sections/ParticipationSection';
-import { SurveyProblemsSection } from './sections/SurveyProblemsSection';
 import { TeamSection } from './sections/TeamSection';
 import type { RoomId } from './types/hubs';
 
@@ -79,13 +78,11 @@ export default function App() {
             onQuickSelectRoom={handleQuickSelectRoom}
           />
 
-          <SurveyProblemsSection />
-
           <CulturalDivider />
 
-          <BenefitsSection hapticsEnabled={preferences.hapticsEnabled} />
+          <BenefitsSection />
 
-          <FeaturesSection hapticsEnabled={preferences.hapticsEnabled} />
+          <FeaturesSection />
 
           <CulturalDivider />
 

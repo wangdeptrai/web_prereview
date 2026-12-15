@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Pause, Play, QrCode } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CulturalCornerOrnaments, HeritageWatermark } from '../components/CulturalMotifs';
-import { HubsLogo } from '../components/HubsLogo';
 import { MotionTiltCard } from '../components/MotionTiltCard';
 import { ResilientImage } from '../components/ResilientImage';
 import { MEDIA_CONFIG } from '../data/media';
@@ -68,7 +67,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="top"
       className="relative pt-8 pb-14 md:pt-14 md:pb-20 border-b border-slate-200/60 dark:border-slate-800/60"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        {/* Brand banner: large logo, name and slogan */}
+        <div className="hubs-glass rounded-3xl border p-6 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-center">
+          <img
+            src={`${import.meta.env.BASE_URL}src/assets/images/logo/hubs-logo-full.jpg`}
+            alt="Logo HUBS"
+            className="w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-3xl"
+          />
+          <div className="space-y-3">
+            <p className="text-6xl sm:text-8xl font-extrabold tracking-wide" style={{ color: 'var(--hubs-primary)' }}>
+              HUBS
+            </p>
+            <p className="text-lg sm:text-2xl font-bold uppercase text-slate-800 dark:text-slate-100">
+              {PROJECT_INFO.slogan}
+            </p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Editorial Frosted Card with Mask Reveal & Guided Flow */}
           <motion.div
@@ -80,20 +96,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <CulturalCornerOrnaments subtle />
             <HeritageWatermark className="absolute -right-12 -bottom-12 w-64 h-64" />
             <div className="relative z-10 space-y-5">
-              <motion.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-300"
-              >
-                <HubsLogo showWordmark={false} size="lg" />
-                <span>{PROJECT_INFO.fullName}</span>
-                <span aria-hidden="true">·</span>
-                <span>{PROJECT_INFO.teamName}</span>
-                <span aria-hidden="true">·</span>
-                <span>{PROJECT_INFO.courseClass}</span>
-              </motion.div>
-
               <div className="overflow-hidden">
                 <motion.h1
                   initial={{ y: '35%', opacity: 0 }}
@@ -102,7 +104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12]"
                   style={{ fontSize: 'clamp(2.15rem, 4.1vw, 3.55rem)' }}
                 >
-                  {PROJECT_INFO.slogan}
+                  Đặt chỗ tự học tại Homies ULIS
                 </motion.h1>
               </div>
 
@@ -243,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <motion.a
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  href="#van-de-khao-sat"
+                  href="#loi-ich"
                   onClick={() => triggerHaptic('light', hapticsEnabled)}
                   className="min-h-[48px] px-6 py-3 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 border border-slate-300/80 dark:border-slate-700/80 bg-white/60 dark:bg-slate-900/60 text-slate-900 dark:text-slate-100 hover:bg-white/90 dark:hover:bg-slate-800/90 transition-colors whitespace-nowrap"
                 >

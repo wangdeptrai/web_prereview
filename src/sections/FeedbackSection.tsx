@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { MessageSquare, ShieldCheck, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import type { FeedbackReview } from '../types/hubs';
@@ -8,6 +8,13 @@ import { triggerHaptic } from '../utils/haptics';
 import { readStorage, writeStorage } from '../utils/storage';
 
 const FEEDBACK_STORAGE_KEY = 'hubs_feedback_v1';
+
+// Illustrative examples only: always labelled, never counted in the average
+const SAMPLE_REVIEWS = [
+  { name: 'Sinh viên A', rating: 5, comment: 'Xem được bàn trống trước khi đi nên đỡ phải chạy qua từng phòng.' },
+  { name: 'Sinh viên B', rating: 4, comment: 'Quét QR check-in nhanh. Mong có thêm nhắc giờ trước khi hết lượt.' },
+  { name: 'Sinh viên C', rating: 5, comment: 'Sơ đồ chỗ ngồi dễ hiểu, lọc được bàn có ổ cắm rất tiện.' },
+];
 
 const feedbackSchema = z.object({
   name: z.string().trim().min(2, 'Vui lòng nhập tên của bạn (tối thiểu 2 ký tự).').max(60),
@@ -87,15 +94,9 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              07. Đánh giá & Phản hồi trải nghiệm
-            </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Đánh giá trực tiếp từ người trải nghiệm & Cơ chế ghi nhận
+              Đánh giá
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Không dùng nhận xét giả lập. Mọi đánh giá hiển thị tại đây đều là phản hồi được gửi trực tiếp trong phiên trải nghiệm và lưu tại <code className="font-mono-tabular">LocalStorage</code>.
-            </p>
           </div>
 
           {/* Average Rating Summary */}
@@ -126,65 +127,23 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
           </div>
         </div>
 
-        {/* Evaluation Mechanism Clarification Card */}
-        <div className="rounded-2xl border hubs-glass p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 shrink-0" style={{ color: 'var(--hubs-primary)' }} aria-hidden="true" />
-            <h3 className="text-base font-bold text-slate-950 dark:text-white">
-              Cơ chế đánh giá & Kiểm soát chất lượng phản hồi
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-            <div className="rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/50 p-4 space-y-1.5">
-              <p className="font-bold text-slate-950 dark:text-white">
-                1. Xác thực phiên ngồi (Khi vận hành thật)
-              </p>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Chỉ sinh viên đã quét mã QR check-in tại bàn (Homies đa năng, C3, B2) mới mở quyền đánh giá sau khi check-out để tránh spam và đánh giá ảo.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/50 p-4 space-y-1.5">
-              <p className="font-bold text-slate-950 dark:text-white">
-                2. Chấm điểm 1–5 sao & Gắn ngữ cảnh
-              </p>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Ghi nhận mức độ hài lòng về bàn ghế, ổ điện, độ yên tĩnh theo từng khu vực giúp Ban quản lý ưu tiên bảo trì đúng chỗ.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/50 p-4 space-y-1.5">
-              <p className="font-bold text-slate-950 dark:text-white">
-                3. Minh bạch trên bản Demo hiện tại
-              </p>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Trên web giới thiệu này, đánh giá của bạn được kiểm tra định dạng qua Zod, tính điểm trung bình tức thì và lưu cục bộ trên trình duyệt.
-              </p>
-            </div>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Reviews List or Empty State */}
           <div className="lg:col-span-7 space-y-4">
-            {allReviews.length === 0 ? (
-              <div className="p-8 rounded-2xl border border-dashed hubs-glass text-center space-y-3">
-                <div
-                  className="mx-auto w-12 h-12 rounded-2xl flex items-center justify-center"
-                  style={{
-                    backgroundColor: 'color-mix(in srgb, var(--hubs-primary) 12%, transparent)',
-                    color: 'var(--hubs-primary)',
-                  }}
-                >
-                  <MessageSquare className="w-6 h-6" aria-hidden="true" />
+            {SAMPLE_REVIEWS.map((sample) => (
+              <article key={sample.name} className="p-5 rounded-2xl border border-dashed hubs-glass space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-slate-950 dark:text-white">
+                    {sample.name} <span className="font-medium text-slate-500">· Minh họa</span>
+                  </h3>
+                  <span className="text-amber-500" aria-label={`${sample.rating} trên 5 sao`}>
+                    {'★'.repeat(sample.rating)}
+                  </span>
                 </div>
-                <h3 className="text-base font-bold text-slate-950 dark:text-white">
-                  Chưa có đánh giá nào được gửi
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-                  Hệ thống không hiển thị nhận xét giả lập. Hãy là người đầu tiên chia sẻ cảm nhận của bạn ở biểu mẫu bên cạnh!
-                </p>
-              </div>
-            ) : (
-              allReviews.map((review) => (
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{sample.comment}</p>
+              </article>
+            ))}
+            {allReviews.map((review) => (
                 <article
                   key={review.id}
                   className="p-5 sm:p-6 rounded-2xl border hubs-glass space-y-3"
@@ -218,8 +177,7 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({
                     {review.comment}
                   </p>
                 </article>
-              ))
-            )}
+              ))}
           </div>
 
           {/* Submit Feedback Form */}

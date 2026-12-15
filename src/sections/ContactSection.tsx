@@ -10,11 +10,8 @@ export const ContactSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            10. Thông tin liên hệ & Địa điểm triển khai
-          </p>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-            Kết nối với Nhóm 41 (C4RT1S) tại ULIS – ĐHQGHN
+            Liên hệ
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Thông tin địa điểm triển khai hệ thống HUBS tại khuôn viên Trường Đại học Ngoại ngữ – ĐHQGHN cùng các kênh tương tác trực tiếp ngay trên trang.

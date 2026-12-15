@@ -39,7 +39,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     initials: 'NH',
     fullName: 'Trần Ngọc Hân',
     role: 'Thành viên · Khảo sát & Phân tích dữ liệu',
-    description: 'Tham gia xây dựng bảng hỏi khảo sát 115 sinh viên ULIS và phân tích nhu cầu không gian tự học.',
+    description: 'Tham gia xây dựng bảng hỏi khảo sát sinh viên ULIS và phân tích nhu cầu không gian tự học.',
     accentTone: 'primary',
   },
   {
