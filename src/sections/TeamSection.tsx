@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { TEAM_MEMBERS, TEAM_METADATA } from '../data/team';
+import { ResilientImage } from '../components/ResilientImage';
 
 export const TeamSection: React.FC = () => {
   return (
@@ -42,16 +43,13 @@ export const TeamSection: React.FC = () => {
                 className="hubs-glass p-5 rounded-2xl border flex flex-col justify-between gap-4 shadow-sm hover:shadow-lg transition-shadow"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    {/* Custom geometric avatar crest */}
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center border border-slate-200/80 dark:border-slate-700/70 bg-white/80 dark:bg-slate-800/80"
-                      aria-hidden="true"
-                    >
-                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                        <circle cx="14" cy="10" r="4.5" stroke={toneColor} strokeWidth="2" fill={toneColor} fillOpacity="0.14" />
-                        <path d="M6.5 23C7.5 18.8 10.4 17 14 17C17.6 17 20.5 18.8 21.5 23" stroke={toneColor} strokeWidth="2" strokeLinecap="round" />
-                      </svg>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="w-24 h-24 shrink-0 rounded-2xl overflow-hidden border-2 bg-white/80 dark:bg-slate-800/80" style={{ borderColor: toneColor }}>
+                      <ResilientImage
+                        src={member.photoUrl}
+                        alt={`Ảnh ${member.fullName}`}
+                        fallbackTitle={member.initials}
+                      />
                     </div>
                     <span className="font-mono-tabular text-xs font-semibold text-slate-500 dark:text-slate-400">
                       #{member.slotNumber}

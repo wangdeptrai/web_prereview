@@ -146,8 +146,8 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Không gian mở kết hợp giữa dãy ghế đơn sát cửa sổ và bàn nhóm linh hoạt 4–6 chỗ, phù hợp cho cả tự học và họp nhóm dự án.',
     highlights: ['Bàn nhóm 4–6 người', 'Nhiều ổ cắm', 'Ánh sáng tự nhiên'],
-    imageUrl: `${BASE}src/assets/images/room_homies_multipurpose_1796316261124.jpg`,
-    imageAlt: 'Ảnh minh họa ý tưởng không gian Homies đa năng tại ULIS',
+    imageUrl: `${BASE}src/assets/images/campus.jpg`,
+    imageAlt: 'Ảnh khuôn viên ULIS (ảnh mặc định cho Homies đa năng)',
     openHours: '07:30 – 20:30',
     seats: buildHomiesSeats(),
   },
@@ -159,8 +159,8 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Khu vực ưu tiên sự tập trung cao độ với các dãy bàn đơn bố trí gọn gàng, hạn chế tiếng ồn cho ôn thi và đọc tài liệu.',
     highlights: ['Yên tĩnh tập trung', 'Ổ cắm từng dãy', 'Đèn học dịu mắt'],
-    imageUrl: `${BASE}src/assets/images/room_c3_study_1796316264330.jpg`,
-    imageAlt: 'Ảnh minh họa ý tưởng Phòng tự học C3 yên tĩnh',
+    imageUrl: `${BASE}src/assets/images/c3_study.jpg`,
+    imageAlt: 'Ảnh thực tế không gian tự học Homies C3',
     openHours: '07:30 – 20:00',
     seats: buildC3Seats(),
   },
@@ -172,8 +172,8 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Không gian cân bằng giữa dãy bàn đơn dọc cửa sổ và các booth nhóm nhỏ, thuận tiện chuyển đổi giữa học cá nhân và trao đổi cặp.',
     highlights: ['Booth nhóm gọn', 'Cửa sổ thoáng', 'Thuận tiện khu B'],
-    imageUrl: `${BASE}src/assets/images/room_b2_study_1796316360657.jpg`,
-    imageAlt: 'Ảnh minh họa ý tưởng Phòng tự học B2 với dãy đơn và booth nhóm',
+    imageUrl: `${BASE}src/assets/images/b2_entrance.jpg`,
+    imageAlt: 'Ảnh thực tế lối vào Homies B2',
     openHours: '07:30 – 20:00',
     seats: buildB2Seats(),
   },

@@ -12,8 +12,8 @@ export interface MediaGalleryItem {
 const BASE = import.meta.env.BASE_URL;
 
 export const MEDIA_CONFIG = {
-  heroImageUrl: `${BASE}src/assets/images/hero_homies_space_1796316263475.jpg`,
-  heroImageAlt: 'Ảnh thực tế không gian tự học Homies đa năng tại ULIS',
+  heroImageUrl: `${BASE}src/assets/images/c3_study.jpg`,
+  heroImageAlt: 'Ảnh thực tế sinh viên tự học tại Homies C3, ULIS',
   // Video demo quay trực tiếp quy trình sử dụng HUBS (lưu tại public/videos/hubs-demo.webm)
   localDemoVideoUrl: `${BASE}videos/hubs-demo.webm`,
   // Thay URL video YouTube thực tế của nhóm tại đây khi phát hành video giới thiệu dự án
@@ -24,37 +24,57 @@ export const MEDIA_CONFIG = {
     'Video minh họa hành trình 4 bước từ lúc sinh viên kiểm tra bàn trống trên web, quét QR trên bảng mica đến khi check-in tại chỗ.',
   videoCoverUrl: `${BASE}src/assets/images/hubs_tablet_mockup_1796316343209.jpg`,
   galleryNote:
-    'Hình ảnh thực tế không gian tự học tại Homies đa năng, Phòng C3, Phòng B2 cùng mô hình tem QR & giao diện sản phẩm HUBS.',
+    'Hình ảnh thực tế tại Homies C3, Homies B2 và khuôn viên ULIS cùng mô hình tem QR & giao diện sản phẩm HUBS.',
 };
 
 export const GALLERY_ITEMS: MediaGalleryItem[] = [
   {
-    id: 'gallery-homies',
-    title: 'Không gian Homies đa năng',
+    id: 'gallery-c3-study',
+    title: 'Không gian tự học Homies C3',
     category: 'Không gian học',
-    caption: 'Ảnh thực tế khu vực Homies đa năng với hệ thống bàn nhóm và ghế ngồi phục vụ học tập, thảo luận.',
-    imageUrl: `${BASE}src/assets/images/room_homies_multipurpose_1796316261124.jpg`,
-    alt: 'Ảnh thực tế không gian Homies đa năng ULIS',
+    caption: 'Sinh viên tự học tại Homies C3 với dãy bàn đơn và giá sách.',
+    imageUrl: `${BASE}src/assets/images/c3_study.jpg`,
+    alt: 'Ảnh thực tế: Không gian tự học Homies C3',
     aspectClass: 'aspect-[4/3]',
     isConceptPlaceholder: false,
   },
   {
-    id: 'gallery-c3',
-    title: 'Phòng tự học C3 (HOMIES C3)',
+    id: 'gallery-c3-sign',
+    title: 'Lối vào Homies C3',
     category: 'Không gian học',
-    caption: 'Ảnh thực tế không gian Homies C3 — ULIS Co-working Space với dãy bàn tự học yên tĩnh và giá sách.',
-    imageUrl: `${BASE}src/assets/images/room_c3_study_1796316264330.jpg`,
-    alt: 'Ảnh thực tế Phòng tự học Homies C3 ULIS',
+    caption: 'Biển Homies C3 — ULIS Co-working Space.',
+    imageUrl: `${BASE}src/assets/images/c3_sign.jpg`,
+    alt: 'Ảnh thực tế: Lối vào Homies C3',
+    aspectClass: 'aspect-[4/3]',
+    isConceptPlaceholder: false,
+  },
+  {
+    id: 'gallery-c3-building',
+    title: 'Cửa vào Nhà C3',
+    category: 'Không gian học',
+    caption: 'Nhà C3: tầng 1 là Homies C3, tầng 2 là Bộ phận Học liệu.',
+    imageUrl: `${BASE}src/assets/images/c3_building.jpg`,
+    alt: 'Ảnh thực tế: Cửa vào Nhà C3',
     aspectClass: 'aspect-[4/3]',
     isConceptPlaceholder: false,
   },
   {
     id: 'gallery-b2',
-    title: 'Phòng tự học B2',
+    title: 'Lối vào Homies B2',
     category: 'Không gian học',
-    caption: 'Ảnh thực tế Phòng B2 với các cụm ghế sofa thảo luận, bàn đơn ven cửa sổ và không gian đọc sách.',
-    imageUrl: `${BASE}src/assets/images/room_b2_study_1796316360657.jpg`,
-    alt: 'Ảnh thực tế Phòng tự học B2 ULIS',
+    caption: 'Biển Homies B2 — ULIS Co-working Space tại phòng 101.',
+    imageUrl: `${BASE}src/assets/images/b2_entrance.jpg`,
+    alt: 'Ảnh thực tế: Lối vào Homies B2',
+    aspectClass: 'aspect-[4/3]',
+    isConceptPlaceholder: false,
+  },
+  {
+    id: 'gallery-campus',
+    title: 'Khuôn viên ULIS',
+    category: 'Không gian học',
+    caption: 'Một góc khuôn viên Trường Đại học Ngoại ngữ – ĐHQGHN.',
+    imageUrl: `${BASE}src/assets/images/campus.jpg`,
+    alt: 'Ảnh thực tế: Khuôn viên ULIS',
     aspectClass: 'aspect-[4/3]',
     isConceptPlaceholder: false,
   },

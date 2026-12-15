@@ -3,11 +3,14 @@ export interface TeamMemberSlot {
   slotNumber: string;
   studentId: string;
   initials: string;
+  photoUrl: string;
   fullName: string;
   role: string;
   description: string;
   accentTone: 'primary' | 'accent' | 'neutral';
 }
+
+const BASE = import.meta.env.BASE_URL;
 
 export const TEAM_METADATA = {
   groupName: 'Nhóm 41 (C4RT1S)',
@@ -21,6 +24,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-06',
     slotNumber: '01',
     studentId: '25041383',
+    photoUrl: `${BASE}src/assets/images/team/25041383.jpg`,
     initials: 'TH',
     fullName: 'Hoàng Thị Thúy Hiền',
     role: 'Nhóm trưởng · Điều phối & Liên hệ chính',
@@ -31,6 +35,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-01',
     slotNumber: '02',
     studentId: '25041379',
+    photoUrl: `${BASE}src/assets/images/team/25041379.jpg`,
     initials: 'NH',
     fullName: 'Trần Ngọc Hân',
     role: 'Thành viên · Khảo sát & Phân tích dữ liệu',
@@ -41,6 +46,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-02',
     slotNumber: '03',
     studentId: '25042419',
+    photoUrl: `${BASE}src/assets/images/team/25042419.jpg`,
     initials: 'TH',
     fullName: 'Cù Thị Thanh Hậu',
     role: 'Thành viên · Nội dung & Truyền thông',
@@ -51,6 +57,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-03',
     slotNumber: '04',
     studentId: '25042667',
+    photoUrl: `${BASE}src/assets/images/team/25042667.jpg`,
     initials: 'MH',
     fullName: 'Phạm Minh Hậu',
     role: 'Thành viên · Thiết kế & Phát triển Web Demo',
@@ -61,6 +68,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-04',
     slotNumber: '05',
     studentId: '25040315',
+    photoUrl: `${BASE}src/assets/images/team/25040315.jpg`,
     initials: 'ĐH',
     fullName: 'Đàm Thị Thu Hiền',
     role: 'Thành viên · Vận hành & Quy trình CTV',
@@ -71,6 +79,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-05',
     slotNumber: '06',
     studentId: '25042421',
+    photoUrl: `${BASE}src/assets/images/team/25042421.jpg`,
     initials: 'ĐT',
     fullName: 'Đinh Thu Hiền',
     role: 'Thành viên · Dự trù kinh phí & Hậu cần',
@@ -81,6 +90,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     id: 'member-07',
     slotNumber: '07',
     studentId: '25041272',
+    photoUrl: `${BASE}src/assets/images/team/25041272.jpg`,
     initials: 'HH',
     fullName: 'Hoàng Thu Hiền',
     role: 'Thành viên · Đánh giá & Kiểm thử trải nghiệm',
