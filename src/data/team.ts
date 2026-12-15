@@ -60,7 +60,7 @@ export const TEAM_MEMBERS: TeamMemberSlot[] = [
     photoUrl: `${BASE}src/assets/images/team/25042667.jpg`,
     initials: 'MH',
     fullName: 'Phạm Minh Hậu',
-    role: 'Thành viên · Thiết kế & Phát triển Web Demo',
+    role: 'Thành viên · Thiết kế & Phát triển Web',
     description: 'Phụ trách thiết kế giao diện trải nghiệm, sơ đồ chỗ ngồi tương tác và quy trình đặt bàn QR.',
     accentTone: 'primary',
   },

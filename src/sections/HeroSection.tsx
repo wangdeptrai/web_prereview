@@ -294,7 +294,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <div className="flex items-center gap-2">
                       <QrCode className="w-4 h-4" style={{ color: 'var(--hubs-accent)' }} aria-hidden="true" />
                       <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                        Trạng thái Demo theo khu vực
+                        Chỗ trống theo khu vực
                       </span>
                     </div>
                     <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -334,7 +334,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </MotionTiltCard>
             <p className="mt-2.5 px-1 text-[11px] text-slate-600 dark:text-slate-300">
-              Ảnh thực tế không gian Homies ULIS · Số chỗ hiển thị từ dữ liệu Demo cục bộ.
+              Ảnh thực tế không gian Homies ULIS.
             </p>
           </motion.div>
         </div>

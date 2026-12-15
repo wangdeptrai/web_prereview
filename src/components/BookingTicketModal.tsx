@@ -139,7 +139,7 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 no-print">
               <div className="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-                <span className="text-sm font-bold">Đặt chỗ thành công (Demo)</span>
+                <span className="text-sm font-bold">Đặt chỗ thành công</span>
               </div>
               <button
                 type="button"
@@ -243,7 +243,7 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
               </div>
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Lưu ý: Vé được lưu cục bộ trên trình duyệt hiện tại để phục vụ minh họa quy trình đặt chỗ HUBS.
+                Vui lòng check-in tại bàn trong vòng 15 phút kể từ giờ bắt đầu.
               </p>
             </div>
 

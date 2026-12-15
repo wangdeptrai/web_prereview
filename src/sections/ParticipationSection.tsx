@@ -165,7 +165,6 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
                     <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
                     Đăng ký đã lưu trên trình duyệt ({submissions.length})
                   </span>
-                  <span className="text-slate-500 font-normal">Bản Demo</span>
                 </div>
                 <ul className="divide-y divide-slate-200/60 dark:divide-slate-700/60 text-xs">
                   {submissions.slice(0, 3).map((item) => (
@@ -193,7 +192,7 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
                     Cảm ơn {justSubmitted.fullName} đã đăng ký tham gia HUBS!
                   </p>
                   <p>
-                    Hình thức <strong className="font-semibold">{justSubmitted.participationType}</strong> đã được ghi nhận cục bộ với mã <span className="font-mono-tabular font-semibold">{justSubmitted.id}</span>.
+                    Hình thức <strong className="font-semibold">{justSubmitted.participationType}</strong> đã được ghi nhận với mã <span className="font-mono-tabular font-semibold">{justSubmitted.id}</span>.
                   </p>
                 </div>
               </div>

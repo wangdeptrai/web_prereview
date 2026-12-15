@@ -57,7 +57,6 @@ export const Footer: React.FC = () => {
           <p>
             © 2026 {PROJECT_INFO.codeName} · {PROJECT_INFO.teamName} · {PROJECT_INFO.courseClass} · ULIS – ĐHQGHN.
           </p>
-          <p>Phiên bản trình diễn giao diện & đặt chỗ Demo trên trình duyệt.</p>
         </div>
       </div>
     </footer>

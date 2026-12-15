@@ -274,7 +274,7 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
                   }}
                   className="text-xs font-semibold underline text-slate-600 dark:text-slate-300 hover:opacity-80"
                 >
-                  Quay lại video Demo tích hợp sẵn
+                  Quay lại video giới thiệu
                 </button>
               )}
               {videoInputError && (
