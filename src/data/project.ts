@@ -54,7 +54,6 @@ export const PROJECT_INFO = {
   phonePlaceholder: '0812 772 682 (Hoàng Thị Thúy Hiền – Nhóm trưởng)',
   emailPlaceholder: 'letu4030@gmail.com',
   receiverEmail: 'letu4030@gmail.com',
-  fanpagePlaceholder: 'https://facebook.com/hubs-ulis-demo',
   surveySampleSize: 115,
   totalBudgetVnd: 5_000_000,
 };

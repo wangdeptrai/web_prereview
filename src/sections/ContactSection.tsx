@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ExternalLink, Mail, MapPin, MessageSquarePlus, Phone, Users } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, MessageSquarePlus, Phone, Users } from 'lucide-react';
 import { PROJECT_INFO } from '../data/project';
 
 export const ContactSection: React.FC = () => {
@@ -52,21 +52,6 @@ export const ContactSection: React.FC = () => {
                     <p className="font-medium text-slate-900 dark:text-slate-100 break-all">
                       {PROJECT_INFO.emailPlaceholder}
                     </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <ExternalLink className="w-4 h-4 shrink-0 mt-1 text-slate-500" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Fanpage dự án (Mẫu)</p>
-                    <a
-                      href={PROJECT_INFO.fanpagePlaceholder}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium underline hover:opacity-80"
-                      style={{ color: 'var(--hubs-primary)' }}
-                    >
-                      Fanpage HUBS — Homies ULIS (Liên kết mẫu)
-                    </a>
                   </div>
                 </li>
               </ul>

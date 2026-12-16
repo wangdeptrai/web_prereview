@@ -102,7 +102,18 @@ export const BookingDemoSection: React.FC<BookingDemoSectionProps> = ({
   const handleReset = () => {
     triggerHaptic('light', hapticsEnabled);
     onResetDemoData();
-    onNotify('info', 'Đã khôi phục toàn bộ sơ đồ ghế về trạng thái mẫu ban đầu.');
+    // Wipe everything this site saved in the browser, then reload from the top
+    try {
+      Object.keys(window.localStorage)
+        .filter((key) => key.startsWith('hubs_'))
+        .forEach((key) => window.localStorage.removeItem(key));
+      window.sessionStorage.clear();
+    } catch {
+      // Storage unavailable: the reload below still resets in-memory state
+    }
+    // Start again at the top instead of the browser's remembered scroll position
+    window.history.scrollRestoration = 'manual';
+    window.location.replace(window.location.pathname);
   };
 
   const currentStats = getRoomStats(selectedRoom.id);

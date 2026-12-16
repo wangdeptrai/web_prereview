@@ -42,14 +42,6 @@ export const Footer: React.FC = () => {
             <p>{PROJECT_INFO.address}</p>
             <p className="font-mono-tabular">{PROJECT_INFO.phonePlaceholder}</p>
             <p className="break-all">{PROJECT_INFO.emailPlaceholder}</p>
-            <a
-              href={PROJECT_INFO.fanpagePlaceholder}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block underline hover:text-slate-950 dark:hover:text-white"
-            >
-              Fanpage dự án (Mẫu)
-            </a>
           </div>
         </div>
 
