@@ -5,7 +5,13 @@ import React from 'react';
  * Sử dụng currentColor và CSS variables (--hubs-primary, --hubs-accent)
  * để tự động hòa hợp với Light/Dark mode và bảng màu Appearance.
  */
-export const CulturalDivider: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const CulturalDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div aria-hidden="true" className={`max-w-7xl mx-auto px-4 sm:px-6 ${className}`}>
+    <hr className="border-0 border-t" style={{ borderColor: 'var(--hubs-rule)' }} />
+  </div>
+);
+
+export const LegacyCulturalDivider: React.FC<{ className?: string }> = ({ className = '' }) => {
   return (
     <div
       aria-hidden="true"
@@ -105,7 +111,9 @@ export const CulturalDivider: React.FC<{ className?: string }> = ({ className = 
 /**
  * 4 góc viền hoa văn kỷ hà tinh tế cho thẻ nổi bật (Hero Card, Vé QR, Thẻ liên hệ).
  */
-export const CulturalCornerOrnaments: React.FC<{ subtle?: boolean }> = ({ subtle = false }) => {
+export const CulturalCornerOrnaments: React.FC<{ subtle?: boolean }> = () => null;
+
+export const LegacyCornerOrnaments: React.FC<{ subtle?: boolean }> = ({ subtle = false }) => {
   const opacityClass = subtle ? 'opacity-25 dark:opacity-30' : 'opacity-45 dark:opacity-50';
 
   return (
@@ -176,7 +184,9 @@ export const CulturalCornerOrnaments: React.FC<{ subtle?: boolean }> = ({ subtle
 /**
  * Dải hoa văn Trống đồng / Hoa sen mờ làm điểm nhấn văn hóa Việt Nam ở nền thẻ Hero.
  */
-export const HeritageWatermark: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const HeritageWatermark: React.FC<{ className?: string }> = () => null;
+
+export const LegacyHeritageWatermark: React.FC<{ className?: string }> = ({ className = '' }) => {
   return (
     <svg
       aria-hidden="true"

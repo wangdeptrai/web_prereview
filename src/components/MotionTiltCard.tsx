@@ -8,7 +8,12 @@ interface MotionTiltCardProps {
   maxTilt?: number;
 }
 
-export const MotionTiltCard: React.FC<MotionTiltCardProps> = ({
+// Tilt and glare removed: cards stay flat
+export const MotionTiltCard: React.FC<MotionTiltCardProps> = ({ children, className = '' }) => (
+  <div className={`relative h-full ${className}`}>{children}</div>
+);
+
+export const LegacyMotionTiltCard: React.FC<MotionTiltCardProps> = ({
   children,
   className = '',
   maxTilt = 4.5,

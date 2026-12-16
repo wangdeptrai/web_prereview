@@ -68,19 +68,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className="relative pt-8 pb-14 md:pt-14 md:pb-20 border-b border-slate-200/60 dark:border-slate-800/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        {/* Brand banner: large logo, name and slogan */}
-        <div className="hubs-glass rounded-3xl border p-6 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-center">
+        {/* Brand lockup: mark · wordmark · tagline */}
+        <div className="hubs-glass rounded-3xl border px-6 py-8 sm:px-10 flex flex-col md:flex-row items-center gap-6 md:gap-10">
           <img
             src={`${import.meta.env.BASE_URL}src/assets/images/logo/hubs-logo-full.jpg`}
             alt="Logo HUBS"
-            className="w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-3xl"
+            className="w-40 h-40 md:w-52 md:h-52 shrink-0 rounded-2xl"
           />
-          <div className="space-y-3">
-            <p className="text-6xl sm:text-8xl font-extrabold tracking-wide" style={{ color: 'var(--hubs-primary)' }}>
+          <span aria-hidden="true" className="hidden md:block self-stretch w-px" style={{ backgroundColor: 'var(--hubs-rule)' }} />
+          <div className="text-center md:text-left min-w-0">
+            <p
+              className="font-extrabold leading-[0.9] tracking-[-0.04em]"
+              style={{ color: 'var(--hubs-primary)', fontSize: 'clamp(4.5rem, 12vw, 9rem)' }}
+            >
               HUBS
             </p>
-            <p className="text-lg sm:text-2xl font-bold uppercase text-slate-800 dark:text-slate-100">
-              {PROJECT_INFO.slogan}
+            <span aria-hidden="true" className="block h-[3px] w-16 my-4 mx-auto md:mx-0 rounded-full" style={{ backgroundColor: 'var(--hubs-accent)' }} />
+            <p
+              className="leading-tight text-slate-900 dark:text-slate-50"
+              style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'clamp(1.75rem, 4vw, 3rem)' }}
+            >
+              Your Spot, Your Time.
+            </p>
+            <p className="mt-2 text-xs sm:text-sm font-medium tracking-wide text-slate-500 dark:text-slate-400">
+              Homies ULIS Booking System
             </p>
           </div>
         </div>

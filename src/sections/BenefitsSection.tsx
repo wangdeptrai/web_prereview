@@ -4,7 +4,7 @@ import { HUBS_BENEFITS } from '../data/project';
 export const BenefitsSection: React.FC = () => (
   <section id="loi-ich" className="py-16 md:py-24 border-b border-slate-200/60 dark:border-slate-800/60">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-      <h2 className="hubs-glass inline-block rounded-2xl border px-6 py-4 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      <h2 className="text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-white">
         Lợi ích
       </h2>
       <ul className="hubs-glass rounded-2xl border p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">

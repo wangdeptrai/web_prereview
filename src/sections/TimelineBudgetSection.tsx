@@ -24,12 +24,12 @@ export const TimelineBudgetSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.36 }}
-            className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl"
+            className="space-y-3 max-w-2xl"
           >
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               08. Lộ trình triển khai & Dự trù ngân sách
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-white">
               Kế hoạch thực hiện dự án & Phân bổ ngân sách 5.000.000 VNĐ
             </h2>
           </motion.div>

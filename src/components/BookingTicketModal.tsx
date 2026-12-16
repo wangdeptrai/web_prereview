@@ -241,10 +241,6 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
                   Vui lòng có mặt và check-in trong vòng 15 phút kể từ giờ hẹn.
                 </div>
               </div>
-
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Vui lòng check-in tại bàn trong vòng 15 phút kể từ giờ bắt đầu.
-              </p>
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 no-print pb-safe">

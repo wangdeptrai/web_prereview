@@ -44,7 +44,7 @@ export interface BudgetItem {
 export const PROJECT_INFO = {
   codeName: 'HUBS',
   fullName: 'Homies ULIS Booking System',
-  slogan: 'Chạm QR – Giữ chỗ thật, học hết mình tại Homies ULIS',
+  slogan: 'Your Spot, Your Time.',
   shortDescription:
     'Hệ thống đặt chỗ không gian tự học qua mã QR tại Homies ULIS giúp sinh viên kiểm tra trạng thái bàn trống trực quan, giữ chỗ trước khi đến và check-in nhanh chóng ngay trên trình duyệt.',
   teamName: 'Nhóm 41 (C4RT1S)',

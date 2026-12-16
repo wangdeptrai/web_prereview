@@ -16,7 +16,38 @@ const FLOATING_MOTES = [
   { id: 'm10', left: '82%', top: '38%', size: 5, dur: 11, delay: 1.5, tone: 'primary' },
 ];
 
+// Real photo of Homies behind a warm paper wash and fine grain.
+// Slow scroll parallax only: no orbs, motes or cursor tracking.
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
+
 export const AmbientBackdrop: React.FC = () => {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, restDelta: 0.001 });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
+
+  return (
+    <>
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none no-print"
+        style={{ scaleX: progress, backgroundColor: 'var(--hubs-primary)' }}
+      />
+      <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none no-print">
+        <motion.img
+          src={MEDIA_CONFIG.heroImageUrl}
+          alt=""
+          style={prefersReducedMotion() ? undefined : { y: bgY }}
+          className="absolute inset-x-0 -top-[2%] w-full h-[112%] object-cover hubs-backdrop-photo"
+        />
+        <div className="absolute inset-0 hubs-backdrop-wash" />
+        <div className="absolute inset-0 opacity-[0.06] dark:opacity-[0.08] mix-blend-multiply dark:mix-blend-screen" style={{ backgroundImage: GRAIN }} />
+      </div>
+    </>
+  );
+};
+
+export const LegacyAmbientBackdrop: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,

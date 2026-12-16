@@ -102,9 +102,9 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.36 }}
-            className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl"
+            className="space-y-3 max-w-2xl"
           >
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <h2 className="text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-white">
               Hình ảnh & Video
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

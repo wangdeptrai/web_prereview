@@ -135,8 +135,8 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Explanation */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="hubs-glass rounded-2xl border p-6 space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <div className="space-y-3">
+              <h2 className="text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-white">
                 Tham gia cùng HUBS
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">

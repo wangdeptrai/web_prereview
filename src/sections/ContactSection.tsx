@@ -9,8 +9,8 @@ export const ContactSection: React.FC = () => {
       className="py-16 md:py-24 border-b border-slate-200/60 dark:border-slate-800/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="hubs-glass rounded-2xl border p-5 sm:p-6 space-y-2.5 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+        <div className="space-y-3 max-w-2xl">
+          <h2 className="text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-white">
             Liên hệ
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">

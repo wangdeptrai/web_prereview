@@ -22,7 +22,7 @@ export const MEDIA_CONFIG = {
   videoTitle: 'Video giới thiệu quy trình Chạm QR – Giữ chỗ thật tại Homies ULIS',
   videoDescription:
     'Video minh họa hành trình 4 bước từ lúc sinh viên kiểm tra bàn trống trên web, quét QR trên bảng mica đến khi check-in tại chỗ.',
-  videoCoverUrl: `${BASE}src/assets/images/hubs_tablet_mockup_1796316343209.jpg`,
+  videoCoverUrl: `${BASE}src/assets/images/video-cover.jpg`,
   galleryNote:
     'Hình ảnh thực tế tại Homies C3, Homies B2 và khuôn viên ULIS cùng mô hình tem QR & giao diện sản phẩm HUBS.',
 };

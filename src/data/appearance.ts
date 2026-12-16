@@ -16,8 +16,8 @@ export const ACCENT_PRESETS: AccentPreset[] = [
   {
     id: 'emerald',
     name: 'Emerald',
-    primary: '#059669',
-    accent: '#f59e0b',
+    primary: '#1f6b45',
+    accent: '#a8742a',
   },
   {
     id: 'violet',
@@ -42,7 +42,7 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 export const DEFAULT_APPEARANCE: AppearancePreferences = {
   mode: 'light',
   presetId: 'emerald',
-  primaryColor: '#059669',
-  accentColor: '#f59e0b',
+  primaryColor: '#1f6b45',
+  accentColor: '#a8742a',
   hapticsEnabled: true,
 };

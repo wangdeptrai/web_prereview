@@ -229,7 +229,7 @@ export const AppearancePanel: React.FC<AppearancePanelProps> = ({
                     <span className="font-mono-tabular">09:00 – 11:30</span>
                   </div>
                   <p className="text-sm font-semibold">
-                    Chạm QR – Giữ chỗ thật, học hết mình
+                    Your Spot, Your Time.
                   </p>
                   <div className="flex items-center gap-2.5">
                     <span

@@ -1,19 +1,23 @@
+/* Hallmark · genre: editorial · macrostructure: Long Document (redesign) · theme: custom (vibe: "university journal, paper, forest-green ink") · paper oklch(97.5% 0.008 95) · accent oklch(42% 0.09 155) · display: Newsreader · body: Be Vietnam Pro */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --hubs-primary: #059669;
+  --hubs-primary: #1f6b45;
   --hubs-primary-contrast: #ffffff;
-  --hubs-accent: #f59e0b;
+  --hubs-accent: #a8742a;
   --hubs-accent-contrast: #ffffff;
   --hubs-success: #10b981;
   --hubs-warning: #f59e0b;
   --hubs-error: #ef4444;
 
-  --hubs-canvas: #f1f5f9;
+  --hubs-canvas: oklch(97.5% 0.008 95);
+  --hubs-paper-2: oklch(95% 0.012 95);
+  --hubs-rule: oklch(86% 0.012 95);
+  --font-display: 'Newsreader', Georgia, serif;
   --hubs-surface: rgba(255, 255, 255, 0.72);
   --hubs-surface-muted: rgba(241, 245, 249, 0.65);
-  --hubs-text: #0f172a;
+  --hubs-text: oklch(22% 0.015 95);
   --hubs-text-secondary: #334155;
   --hubs-text-muted: #475569;
   --hubs-border: rgba(255, 255, 255, 0.65);
@@ -24,7 +28,9 @@
 }
 
 .dark {
-  --hubs-canvas: #070b14;
+  --hubs-canvas: oklch(18% 0.01 95);
+  --hubs-paper-2: oklch(21% 0.012 95);
+  --hubs-rule: oklch(32% 0.012 95);
   --hubs-surface: rgba(15, 23, 42, 0.68);
   --hubs-surface-muted: rgba(30, 41, 59, 0.58);
   --hubs-text: #f8fafc;
@@ -53,40 +59,45 @@
 
   h1, h2, h3, h4 {
     text-wrap: balance;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 }
 
-.hubs-glass {
-  background-color: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-color: rgba(226, 232, 240, 0.8);
+/* Backdrop: real photo, softened and tinted toward paper */
+.hubs-backdrop-photo {
+  filter: blur(3px) saturate(0.85) sepia(0.12);
+  opacity: 0.9;
 }
 
-.dark .hubs-glass {
-  background-color: rgba(15, 23, 42, 0.66);
-  border-color: rgba(148, 163, 184, 0.2);
+.hubs-backdrop-wash {
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklch, var(--hubs-canvas) 62%, transparent) 0%,
+      color-mix(in oklch, var(--hubs-canvas) 78%, transparent) 55%,
+      color-mix(in oklch, var(--hubs-canvas) 86%, transparent) 100%);
 }
 
+.dark .hubs-backdrop-photo { opacity: 0.55; }
+
+/* Paper sheets laid over the photo: hairline rule, light frosting for legibility only */
+.hubs-glass,
 .hubs-glass-soft {
-  background-color: rgba(255, 255, 255, 0.54);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-}
-
-.dark .hubs-glass-soft {
-  background-color: rgba(15, 23, 42, 0.48);
+  background-color: color-mix(in oklch, var(--hubs-canvas) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--hubs-rule) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--hubs-text) 6%, transparent) !important;
 }
 
 .hubs-section-band {
-  background-color: rgba(248, 250, 252, 0.44);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background-color: color-mix(in oklch, var(--hubs-paper-2) 55%, transparent);
 }
 
-.dark .hubs-section-band {
-  background-color: rgba(9, 13, 22, 0.52);
-}
+html { background-color: var(--hubs-canvas); }
 
 .font-mono-tabular {
   font-family: var(--font-mono);
