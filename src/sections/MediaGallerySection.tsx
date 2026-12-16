@@ -38,11 +38,7 @@ function extractYoutubeEmbedUrl(rawUrl: string): string | null {
 export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ hapticsEnabled }) => {
   const [category, setCategory] = useState<'all' | MediaGalleryItem['category']>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [customVideoUrl, setCustomVideoUrl] = useState('');
-  const [videoInputError, setVideoInputError] = useState('');
-  const [activeEmbedUrl, setActiveEmbedUrl] = useState<string | null>(
-    extractYoutubeEmbedUrl(MEDIA_CONFIG.youtubeEmbedUrl)
-  );
+  const activeEmbedUrl = extractYoutubeEmbedUrl(MEDIA_CONFIG.youtubeEmbedUrl);
 
   const filteredItems = GALLERY_ITEMS.filter(
     (item) => category === 'all' || item.category === category
@@ -71,21 +67,6 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [lightboxIndex, filteredItems.length]);
-
-  const handleLoadPreviewVideo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const embed = extractYoutubeEmbedUrl(customVideoUrl);
-    if (!embed) {
-      triggerHaptic('error', hapticsEnabled);
-      setVideoInputError(
-        'Vui lòng nhập liên kết YouTube hợp lệ (VD: https://www.youtube.com/watch?v=... hoặc https://youtu.be/...).'
-      );
-      return;
-    }
-    triggerHaptic('success', hapticsEnabled);
-    setVideoInputError('');
-    setActiveEmbedUrl(embed);
-  };
 
   const activeLightboxItem =
     lightboxIndex !== null ? filteredItems[lightboxIndex] ?? null : null;
@@ -236,51 +217,6 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
               {MEDIA_CONFIG.videoDescription}
             </p>
 
-            {/* Configurable URL preview form for presentation */}
-            <form onSubmit={handleLoadPreviewVideo} className="space-y-2.5 pt-2">
-              <label
-                htmlFor="hubs-youtube-url"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
-              >
-                Chèn liên kết YouTube để phát thử khi thuyết trình
-              </label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  id="hubs-youtube-url"
-                  type="url"
-                  value={customVideoUrl}
-                  onChange={(e) => setCustomVideoUrl(e.target.value)}
-                  placeholder="https://www.youtube.com/watch?v=..."
-                  className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
-                />
-                <button
-                  type="submit"
-                  className="min-h-[44px] px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0"
-                  style={{
-                    backgroundColor: 'var(--hubs-primary)',
-                    color: 'var(--hubs-primary-contrast)',
-                  }}
-                >
-                  Nạp video
-                </button>
-              </div>
-              {activeEmbedUrl && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerHaptic('light', hapticsEnabled);
-                    setActiveEmbedUrl(null);
-                    setCustomVideoUrl('');
-                  }}
-                  className="text-xs font-semibold underline text-slate-600 dark:text-slate-300 hover:opacity-80"
-                >
-                  Quay lại video giới thiệu
-                </button>
-              )}
-              {videoInputError && (
-                <p className="text-xs text-red-600 dark:text-red-400">{videoInputError}</p>
-              )}
-            </form>
           </div>
 
           <div className="lg:col-span-7">
@@ -322,11 +258,7 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
                       <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
                     </div>
                     <p className="text-sm sm:text-base font-semibold max-w-md">
-                      Khung phát video YouTube đang ở trạng thái cấu hình mẫu
-                    </p>
-                    <p className="mt-1.5 text-xs text-slate-300 max-w-md">
-                      Dán liên kết YouTube ở cột bên trái hoặc cập nhật biến{' '}
-                      <code className="font-mono-tabular text-white">youtubeEmbedUrl</code> trong tệp cấu hình media.
+                      Video giới thiệu đang được cập nhật
                     </p>
                   </div>
                 </div>
