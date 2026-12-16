@@ -60,18 +60,13 @@ export const TeamSection: React.FC = () => {
                     <p className="font-mono-tabular text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       MSSV: {member.studentId}
                     </p>
-                    <p
-                      className="text-xs font-semibold mt-1"
-                      style={{ color: toneColor }}
-                    >
-                      {member.role}
-                    </p>
+                    {member.role.startsWith('Nhóm trưởng') && (
+                      <p className="text-xs font-semibold mt-1" style={{ color: 'var(--hubs-primary)' }}>
+                        Nhóm trưởng
+                      </p>
+                    )}
                   </div>
                 </div>
-
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
-                  {member.description}
-                </p>
               </motion.article>
             );
           })}

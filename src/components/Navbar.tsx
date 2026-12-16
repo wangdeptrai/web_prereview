@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CalendarCheck,
   Home,
@@ -39,6 +39,38 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAppearance,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState('');
+
+  // Scroll-spy: the section whose top has passed just under the header is active
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.slice(1));
+    const update = () => {
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = '#' + id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = NAV_LINKS[NAV_LINKS.length - 1].href;
+      }
+      setActiveHref(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  const linkClass = (href: string) =>
+    `relative py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+      activeHref === href
+        ? 'font-semibold border-current'
+        : 'border-transparent hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600'
+    }`;
+  const linkStyle = (href: string) => (activeHref === href ? { color: 'var(--hubs-primary)' } : undefined);
 
   const handleNavClick = () => {
     triggerHaptic('light', hapticsEnabled);
@@ -68,8 +100,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => triggerHaptic('light', hapticsEnabled)}
-                className="py-1.5 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 border-b border-transparent hover:border-current"
+                onClick={() => {
+                  triggerHaptic('light', hapticsEnabled);
+                  setActiveHref(link.href);
+                }}
+                aria-current={activeHref === link.href ? 'location' : undefined}
+                className={linkClass(link.href)}
+                style={linkStyle(link.href)}
               >
                 {link.label}
               </a>
@@ -81,19 +118,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Điều hướng rút gọn"
             className="hidden md:flex xl:hidden items-center gap-5 text-[13px] font-medium text-slate-600 dark:text-slate-300"
           >
-            <a href="#loi-ich" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+            <a href="#loi-ich" onClick={() => setActiveHref('#loi-ich')} aria-current={activeHref === '#loi-ich' ? 'location' : undefined} className={linkClass('#loi-ich')} style={linkStyle('#loi-ich')}>
               Lợi ích
             </a>
-            <a href="#tinh-nang" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+            <a href="#tinh-nang" onClick={() => setActiveHref('#tinh-nang')} aria-current={activeHref === '#tinh-nang' ? 'location' : undefined} className={linkClass('#tinh-nang')} style={linkStyle('#tinh-nang')}>
               Tính năng
             </a>
-            <a href="#dat-cho-demo" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+            <a href="#dat-cho-demo" onClick={() => setActiveHref('#dat-cho-demo')} aria-current={activeHref === '#dat-cho-demo' ? 'location' : undefined} className={linkClass('#dat-cho-demo')} style={linkStyle('#dat-cho-demo')}>
               Đặt chỗ
             </a>
-            <a href="#danh-gia" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+            <a href="#danh-gia" onClick={() => setActiveHref('#danh-gia')} aria-current={activeHref === '#danh-gia' ? 'location' : undefined} className={linkClass('#danh-gia')} style={linkStyle('#danh-gia')}>
               Đánh giá
             </a>
-            <a href="#lien-he" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+            <a href="#lien-he" onClick={() => setActiveHref('#lien-he')} aria-current={activeHref === '#lien-he' ? 'location' : undefined} className={linkClass('#lien-he')} style={linkStyle('#lien-he')}>
               Liên hệ
             </a>
           </nav>
